@@ -1,0 +1,41 @@
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Entorno Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Datos e imágenes personales
+/datos/
+/imagenes/
+
+# Configuraciones locales pendientes de revisión
+/.foundry/
+/.streamlit/
+/.vscode/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Configuración local de Azure Functions
+local.settings.json
+
+# Copias antiguas de código
+app/backups/
+
+# Datos y resultados de evaluación
+*.jsonl
+documentación/*.xlsx
+
+
+*.pptx
