@@ -1,0 +1,149 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PyPhotoAI - Consultas estructuradas",
+    "version": "1.0.0",
+    "description": "Consulta directa del índice de fotografías PyPhotoAI."
+  },
+  "servers": [
+    {
+      "url": "https://pyphotoai-consultas-d3bgaqc6dvf0ehbq.westus3-01.azurewebsites.net"
+    }
+  ],
+  "paths": {
+    "/api/consultar_fotos": {
+      "post": {
+        "operationId": "consultar_fotos",
+        "summary": "Consultar y contar fotografías",
+        "description": "Consulta el índice PyPhotoAI mediante filtros estructurados. Devuelve el número total de fotografías coincidentes y sus nombres reales de archivo. Los filtros se combinan mediante AND. No utilizar tema como filtro.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "persona": {
+                    "type": "string",
+                    "description": "Nombre exacto de una persona identificada, por ejemplo Javier o Santiago."
+                  },
+                  "fecha": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Fecha concreta en formato AAAA-MM-DD."
+                  },
+                  "fecha_desde": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Primer día del intervalo, incluido."
+                  },
+                  "fecha_hasta": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Último día del intervalo, incluido."
+                  },
+                  "texto": {
+                    "type": "string",
+                    "description": "Búsqueda textual en descripcion y texto_ia."
+                  },
+                  "actividad": {
+                    "type": "string",
+                    "description": "Actividad registrada en la fotografía."
+                  },
+                  "objetos": {
+                    "type": "string",
+                    "description": "Objeto identificado en la fotografía."
+                  },
+                  "animales": {
+                    "type": "string",
+                    "description": "Animal identificado en la fotografía."
+                  },
+                  "entorno": {
+                    "type": "string",
+                    "description": "Entorno de la fotografía."
+                  },
+                  "lugar": {
+                    "type": "string",
+                    "description": "Lugar registrado."
+                  },
+                  "ISO": {
+                    "type": "integer",
+                    "description": "Sensibilidad ISO exacta."
+                  },
+                  "ISO_min": {
+                    "type": "integer",
+                    "description": "Sensibilidad ISO mínima."
+                  },
+                  "ISO_max": {
+                    "type": "integer",
+                    "description": "Sensibilidad ISO máxima."
+                  },
+                  "personas_cantidad": {
+                    "type": "integer",
+                    "description": "Número exacto de personas."
+                  },
+                  "fabricante": {
+                    "type": "string",
+                    "description": "Fabricante de la cámara."
+                  },
+                  "modelo": {
+                    "type": "string",
+                    "description": "Modelo de la cámara."
+                  },
+                  "nombre_imagen": {
+                    "type": "string",
+                    "description": "Nombre exacto del archivo fotográfico."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consulta realizada correctamente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "nombre_imagen": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parámetros incorrectos."
+          },
+          "500": {
+            "description": "Error al consultar el índice."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "function_key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-functions-key"
+      }
+    }
+  },
+  "security": [
+    {
+      "function_key": []
+    }
+  ]
+}
