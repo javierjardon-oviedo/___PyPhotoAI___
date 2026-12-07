@@ -106,7 +106,7 @@ CONSULTAS_KEY = os.environ.get(
 BASE_DIR = Path(__file__).resolve().parent
 RAIZ = BASE_DIR.parent
 PROMPTS_DIR = BASE_DIR / "prompts"
-REDUCIDAS = RAIZ / "imagenes" / "reducidas" / "procesadas"
+REDUCIDAS = RAIZ / "imagenes" / "reducidas"
 
 
 # =========================================================

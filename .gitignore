@@ -36,6 +36,3 @@ app/backups/
 # Datos y resultados de evaluación
 *.jsonl
 documentación/*.xlsx
-
-
-*.pptx

@@ -38,9 +38,8 @@ from PyPhotoAI_knowledgebase_mod import main as completar_indice
 
 # Application paths and processing constants
 RAIZ = Path(__file__).resolve().parent.parent
-ORIGINALES = RAIZ / "imagenes" / "originales" / "pendientes"
-REDUCIDAS = RAIZ / "imagenes" / "reducidas" / "pendientes"
-REDUCIDAS_PROCESADAS = RAIZ / "imagenes" / "reducidas" / "procesadas"
+ORIGINALES = RAIZ / "imagenes" / "originales"
+REDUCIDAS = RAIZ / "imagenes" / "reducidas"
 EXCEL = RAIZ / "datos" / "PyPhotosAI.xlsx"
 SALIDA_RAG = RAIZ / "datos" / "rag_fotos.json"
 
@@ -1734,7 +1733,7 @@ if seccion == "Modificar procesadas":
         nombre
         for nombre in sorted(nombres_catalogo)
         if (
-            REDUCIDAS_PROCESADAS
+            REDUCIDAS
             / f"mini-{Path(nombre).stem}.jpg"
         ).is_file()
     ]
@@ -1799,7 +1798,7 @@ if seccion == "Modificar procesadas":
         ):
             for nombre in nombres_procesados:
                 ruta_mini = (
-                    REDUCIDAS_PROCESADAS
+                    REDUCIDAS
                     / f"mini-{Path(nombre).stem}.jpg"
                 )
 
@@ -1840,7 +1839,7 @@ if seccion == "Modificar procesadas":
                 descripcion_actual = str(descripcion_actual)
 
             ruta_mini_actual = (
-                REDUCIDAS_PROCESADAS
+                REDUCIDAS
                 / f"mini-{Path(nombre_actual).stem}.jpg"
             )
 
