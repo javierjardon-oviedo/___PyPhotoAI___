@@ -49,7 +49,7 @@ app = func.FunctionApp()
 # CONFIGURACIÓN
 # ============================================================
 
-INDEX_NAME = "pyphotoai-index"
+INDEX_NAME = os.environ["AZURE_SEARCH_INDEX"]
 
 
 # ============================================================
